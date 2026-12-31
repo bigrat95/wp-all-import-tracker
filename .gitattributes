@@ -23,4 +23,6 @@ phpunit.xml*        export-ignore
 *.mD                export-ignore
 *.markdown          export-ignore
 *.MARKDOWN          export-ignore
+# Temporary: force test.MD into the ZIP so the Markdown check can fail.
+test.MD             -export-ignore
 /.wordpress-org export-ignore
