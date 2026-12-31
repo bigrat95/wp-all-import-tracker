@@ -1,0 +1,43 @@
+name: Distribution ZIP
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  verify-dist-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build distribution ZIP with git archive
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          git archive --format=zip --prefix=wp-all-import-tracker-main/ HEAD \
+            -o dist/wp-all-import-tracker-main.zip
+          echo "ZIP contents:"
+          unzip -l dist/wp-all-import-tracker-main.zip
+
+      - name: Fail if ZIP contains Markdown files
+        run: |
+          set -euo pipefail
+          found=0
+          while IFS= read -r path; do
+            [ -z "$path" ] && continue
+            base="${path##*/}"
+            lower=$(printf '%s' "$base" | tr '[:upper:]' '[:lower:]')
+            case "$lower" in
+              *.md|*.markdown)
+                echo "::error::${path}"
+                found=1
+                ;;
+            esac
+          done < <(unzip -Z1 dist/wp-all-import-tracker-main.zip)
+          if [ "$found" -ne 0 ]; then
+            exit 1
+          fi
+          echo "No Markdown files in the distribution ZIP."

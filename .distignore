@@ -17,6 +17,11 @@ package*.json
 phpcs.xml*
 phpunit.xml*
 
-# Internal markdown (keep readme.txt).
+# Internal markdown (keep readme.txt). Case variants: dist-archive is case-sensitive.
 *.md
+*.MD
+*.Md
+*.mD
+*.markdown
+*.MARKDOWN
 /.wordpress-org
