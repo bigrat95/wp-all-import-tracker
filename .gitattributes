@@ -18,3 +18,4 @@ phpunit.xml*        export-ignore
 
 # Internal markdown (keep readme.txt).
 *.md                export-ignore
+/.wordpress-org export-ignore
