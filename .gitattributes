@@ -16,6 +16,11 @@ package*.json       export-ignore
 phpcs.xml*          export-ignore
 phpunit.xml*        export-ignore
 
-# Internal markdown (keep readme.txt).
+# Internal markdown (keep readme.txt). Case variants: git archive is case-sensitive.
 *.md                export-ignore
+*.MD                export-ignore
+*.Md                export-ignore
+*.mD                export-ignore
+*.markdown          export-ignore
+*.MARKDOWN          export-ignore
 /.wordpress-org export-ignore
